@@ -49,7 +49,7 @@ export async function POST(req: NextRequest) {
 
     // Send RLHF feedback to ZeroDB using the correct endpoint with node-fetch
     console.log('📤 Sending RLHF feedback to ZeroDB...');
-    const rlhfResponse = await nodeFetch(`${ZERODB_API_URL}/v1/public/${ZERODB_PROJECT_ID}/database/rlhf/interactions`, {
+    const rlhfResponse = await nodeFetch(`${ZERODB_API_URL}/v1/public/zerodb/${ZERODB_PROJECT_ID}/database/rlhf/interactions`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
 
       // Store all messages for a conversation
       const storePromises = messages.map((msg: any) =>
-        fetch(`https://api.ainative.studio/v1/public/${ZERODB_PROJECT_ID}/database/memory`, {
+        fetch(`https://api.ainative.studio/v1/public/zerodb/${ZERODB_PROJECT_ID}/database/memory`, {
           method: 'POST',
           headers: {
             'X-API-Key': ZERODB_API_KEY!,
@@ -85,7 +85,7 @@ export async function GET(req: NextRequest) {
     });
 
     const response = await fetch(
-      `https://api.ainative.studio/v1/public/${ZERODB_PROJECT_ID}/database/memory?${queryParams}`,
+      `https://api.ainative.studio/v1/public/zerodb/${ZERODB_PROJECT_ID}/database/memory?${queryParams}`,
       {
         method: 'GET',
         headers: {
